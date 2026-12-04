@@ -8,9 +8,11 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
+import com.projectPortifolio.Project.entites.Category;
 import com.projectPortifolio.Project.entites.Order;
 import com.projectPortifolio.Project.entites.User;
 import com.projectPortifolio.Project.entites.enums.OrderStatus;
+import com.projectPortifolio.Project.repositories.CategoryRepository;
 import com.projectPortifolio.Project.repositories.OrderRepository;
 import com.projectPortifolio.Project.repositories.UserRepository;
 
@@ -19,6 +21,9 @@ import com.projectPortifolio.Project.repositories.UserRepository;
 public class TestConfig implements CommandLineRunner{
 
 	@Autowired
+	private CategoryRepository categoryRepository;
+	
+	@Autowired
 	private UserRepository userRepository;
 	
 	@Autowired
@@ -26,6 +31,12 @@ public class TestConfig implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
+		
+		Category cat1 = new Category(null, "Electronics");
+		Category cat2 = new Category(null, "Books");
+		Category cat3 = new Category(null, "Computers");
+		
+		categoryRepository.saveAll(Arrays.asList(cat1,cat2,cat3));
 		
 		User u1 = new User(null, "Maria Brown", "maria@gmail.com", "988888888", "123456");
 		User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777777", "123456");
