@@ -14,7 +14,7 @@ import com.projectPortifolio.Project.entites.User;
 import com.projectPortifolio.Project.services.UserService;
 
 @RestController
-@RequestMapping(value = "/user")
+@RequestMapping(value = "/users")
 public class UserResources {
 	
 	@Autowired
