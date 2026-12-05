@@ -1,7 +1,9 @@
 package com.projectPortifolio.Project.entites;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,17 +18,20 @@ public class Category implements Serializable{
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	public Long id;
-	public String name;
+	private Long id;
+	private String name;
+	
+	private Set<Product> products = new HashSet<>();
+
 	
 	public Category() {
 		
 	}
 
 	public Category(Long id, String name) {
-		super();
 		this.id = id;
 		this.name = name;
+		
 	}
 
 	public Long getId() {
@@ -43,6 +48,10 @@ public class Category implements Serializable{
 
 	public void setName(String name) {
 		this.name = name;
+	}
+	
+	public Set<Product> getProducts(){
+		return this.products;
 	}
 
 	@Override
