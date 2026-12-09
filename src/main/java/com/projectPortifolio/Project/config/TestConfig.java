@@ -10,10 +10,12 @@ import org.springframework.context.annotation.Profile;
 
 import com.projectPortifolio.Project.entites.Category;
 import com.projectPortifolio.Project.entites.Order;
+import com.projectPortifolio.Project.entites.OrderItem;
 import com.projectPortifolio.Project.entites.Product;
 import com.projectPortifolio.Project.entites.User;
 import com.projectPortifolio.Project.entites.enums.OrderStatus;
 import com.projectPortifolio.Project.repositories.CategoryRepository;
+import com.projectPortifolio.Project.repositories.OrderItemRepository;
 import com.projectPortifolio.Project.repositories.OrderRepository;
 import com.projectPortifolio.Project.repositories.ProductRepository;
 import com.projectPortifolio.Project.repositories.UserRepository;
@@ -22,6 +24,9 @@ import com.projectPortifolio.Project.repositories.UserRepository;
 @Profile("test")
 public class TestConfig implements CommandLineRunner{
 
+	@Autowired
+	private OrderItemRepository orderItemRespository;
+	
 	@Autowired
 	private ProductRepository productRespository;
 	
@@ -69,6 +74,13 @@ public class TestConfig implements CommandLineRunner{
 		
 		userRepository.saveAll(Arrays.asList(u1,u2));
 		orderRepository.saveAll(Arrays.asList(o1,o2,o3));
+		
+		OrderItem oi1 = new OrderItem(o1, p1, 2, p1.getPrice());
+		OrderItem oi2 = new OrderItem(o1, p3, 1, p3.getPrice());
+		OrderItem oi3 = new OrderItem(o2, p3, 2, p3.getPrice());
+		OrderItem oi4 = new OrderItem(o3, p5, 2, p5.getPrice());
+		
+		orderItemRespository.saveAll(Arrays.asList(oi1,oi2,oi3,oi4));
 		
 		
 		
